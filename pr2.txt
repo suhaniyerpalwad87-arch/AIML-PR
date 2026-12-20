@@ -1,0 +1,44 @@
+# Simple Intelligent Agent - Chatbot
+
+import datetime
+
+def chatbot():
+    print("Chatbot: Hello! Welcome to Smart Assistant.")
+    print("Chatbot: How can I help you?")
+    
+    while True:
+        user = input("You: ").lower()
+
+        # Greeting
+        if "hello" in user or "hi" in user:
+            print("Chatbot: Hello! Nice to meet you.")
+
+        # Name
+        elif "name" in user:
+            print("Chatbot: I am your Smart Chatbot Assistant.")
+
+        # Time
+        elif "time" in user:
+            time = datetime.datetime.now().strftime("%H:%M:%S")
+            print("Chatbot: Current time is", time)
+
+        # Date
+        elif "date" in user:
+            date = datetime.date.today()
+            print("Chatbot: Today's date is", date)
+
+        # Help
+        elif "help" in user:
+            print("Chatbot: I can tell you the time, date and my name.")
+
+        # Exit
+        elif "bye" in user:
+            print("Chatbot: Goodbye! Have a nice day.")
+            break
+
+        # Unknown input
+        else:
+            print("Chatbot: Sorry, I don't understand. Please try again.")
+
+# Run chatbot
+chatbot()

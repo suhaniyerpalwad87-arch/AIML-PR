@@ -1,0 +1,44 @@
+
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split, GridSearchCV
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+from sklearn.svm import SVC
+from sklearn.ensemble import RandomForestClassifier, AdaBoostClassifier
+from sklearn.metrics import accuracy_score
+
+# Load dataset
+data = load_breast_cancer()
+X, y = data.data, data.target
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Models
+models = {
+    "SVM": make_pipeline(StandardScaler(), SVC()),
+    "Random Forest": RandomForestClassifier(random_state=42),
+    "AdaBoost": AdaBoostClassifier(random_state=42)
+}
+
+# Before optimization
+for name, model in models.items():
+    model.fit(X_train, y_train)
+    print(name, "Before:", accuracy_score(
+        y_test, model.predict(X_test)))
+
+# Grid Search optimization
+params = {
+    "SVM": {'svc__C': [0.1, 1, 10]},
+    "Random Forest": {'n_estimators': [50, 100]},
+    "AdaBoost": {'n_estimators': [50, 100]}
+}
+
+for name, model in models.items():
+    grid = GridSearchCV(model, params[name], cv=5)
+    grid.fit(X_train, y_train)
+
+    print(name, "After:", accuracy_score(
+        y_test, grid.predict(X_test)))
+    print("Best Parameters:", grid.best_params_)

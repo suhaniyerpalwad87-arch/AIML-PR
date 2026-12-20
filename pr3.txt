@@ -1,0 +1,70 @@
+
+import heapq
+
+# Graph with distances
+graph = {
+    'A': {'B': 2, 'C': 4},
+    'B': {'D': 3, 'E': 5},
+    'C': {'F': 2},
+    'D': {'G': 2},
+    'E': {'G': 1},
+    'F': {'G': 3},
+    'G': {}
+}
+
+# Heuristic values
+h = {
+    'A': 6, 'B': 4, 'C': 4,
+    'D': 2, 'E': 1, 'F': 3, 'G': 0
+}
+
+# Greedy Best First Search
+def greedy(start, goal):
+    pq = [(h[start], start, [start])]
+    visited = set()
+
+    while pq:
+        _, node, path = heapq.heappop(pq)
+
+        if node == goal:
+            return path
+
+        if node not in visited:
+            visited.add(node)
+            for n in graph[node]:
+                heapq.heappush(pq, (h[n], n, path + [n]))
+
+    return None
+
+# A* Search
+def astar(start, goal):
+    pq = [(h[start], 0, start, [start])]
+    visited = {}
+
+    while pq:
+        f, cost, node, path = heapq.heappop(pq)
+
+        if node == goal:
+            return path, cost
+
+        if node in visited and visited[node] <= cost:
+            continue
+
+        visited[node] = cost
+
+        for n, weight in graph[node].items():
+            new_cost = cost + weight
+            heapq.heappush(
+                pq, (new_cost + h[n], new_cost, n, path + [n])
+            )
+
+    return None, 0
+
+# Main program
+print("Greedy Best First Search:")
+print("Path:", greedy('A', 'G'))
+
+print("\nA* Search:")
+path, cost = astar('A', 'G')
+print("Path:", path)
+print("Path Cost:", cost)

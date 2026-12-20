@@ -1,0 +1,56 @@
+
+
+# Rule-Based Expert System
+
+# Rules
+rules = {
+    "Fever and Cough": "Flu",
+    "Flu": "Take Rest",
+    "Fever and Headache": "Viral Infection"
+}
+
+facts = {"Fever", "Cough"}
+
+# Forward Chaining
+def forward_chaining():
+    print("Forward Chaining:")
+    changed = True
+
+    while changed:
+        changed = False
+        for condition, result in rules.items():
+            parts = condition.split(" and ")
+
+            if all(p in facts for p in parts):
+                if result not in facts:
+                    facts.add(result)
+                    print("Derived:", result)
+                    changed = True
+
+    print("Final Facts:", facts)
+
+
+# Backward Chaining
+def backward_chaining(goal):
+    if goal in facts:
+        return True
+
+    for condition, result in rules.items():
+        if result == goal:
+            parts = condition.split(" and ")
+            if all(backward_chaining(p) for p in parts):
+                return True
+
+    return False
+
+
+# Run the system
+forward_chaining()
+
+print("\nBackward Chaining:")
+goal = "Take Rest"
+
+if backward_chaining(goal):
+    print(goal, "can be proved.")
+else:
+    print(goal, "cannot be proved.")
